@@ -790,6 +790,13 @@ a {
   margin-bottom: 2cm; /* separación del bloque de Testimonios */
 }
 
+/* En celular 2cm es casi un tercio de pantalla; el hueco se sentía vacío. */
+@media (max-width: 767.98px) {
+  .onda-container {
+    margin-bottom: 1cm;
+  }
+}
+
 .onda-svg {
   display: block;
   width: 100%;
@@ -806,7 +813,7 @@ a {
 
 @media (max-width: 991.98px) {
   .onda-svg {
-    height: 120px;
+    height: 130px;
   }
   .onda-texto {
     font-size: 20px;
@@ -815,9 +822,9 @@ a {
 
 @media (max-width: 575px) {
   .onda-svg {
-    height: 95px;
+    height: 115px;
   }
   .onda-texto {
-    font-size: 15px;
+    font-size: 17px;
   }
 }

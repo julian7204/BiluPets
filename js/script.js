@@ -170,15 +170,74 @@ function initOndaTexto() {
     return len;
   };
 
+  /**
+   * Dibuja la onda a la medida del contenedor.
+   *
+   * El viewBox se iguala al tamaño real en píxeles, así el SVG no escala nada
+   * y la letra se ve del tamaño que dice el CSS. Con un viewBox fijo (1200) el
+   * celular encogía todo a un tercio y el texto quedaba diminuto.
+   *
+   * La onda se extiende más allá de ambos bordes para que el bucle nunca
+   * llegue a mostrar los extremos del trazo.
+   */
+  const dibujaOnda = () => {
+    const w = Math.round(svg.clientWidth) || 390;
+    const h = Math.round(svg.clientHeight) || 120;
+    const cy = h / 2;
+
+    // Menos ondulaciones en pantallas angostas: si no, se ven apretadas.
+    const ciclos = w < 576 ? 1 : (w < 992 ? 1.5 : 2);
+    const fuente = parseFloat(getComputedStyle(svg.querySelector('.onda-texto')).fontSize) || 16;
+
+    // Amplitud limitada por la altura disponible: el glifo sobresale del
+    // trazo cerca de una vez el tamaño de fuente, y sin este margen se
+    // cortaría contra el borde del contenedor.
+    const alturaOnda = Math.min(h * 0.45, 70);
+    const amp = Math.max(0, Math.min(alturaOnda / 2, h / 2 - fuente));
+    const ctrl = amp * (4 / 3); // un bézier simétrico solo llega a 0.75·A en su punto medio
+
+    const medios = Math.max(1, Math.round(ciclos * 2));
+    const anchoMedio = w / medios;
+    const desborde = Math.max(200, w * 0.5);
+    const pasosIzq = Math.ceil(desborde / anchoMedio);
+    const total = medios + pasosIzq * 2;
+    const x0 = -pasosIzq * anchoMedio;
+    const signo = pasosIzq % 2 === 0 ? -1 : 1;
+
+    let d = 'M ' + x0.toFixed(0) + ',' + cy;
+    for (let i = 0; i < total; i++) {
+      const xa = x0 + i * anchoMedio;
+      const xb = x0 + (i + 1) * anchoMedio;
+      const pico = cy + (i % 2 === 0 ? signo * ctrl : -signo * ctrl);
+      d += ' C ' + (xa + anchoMedio / 3).toFixed(0) + ',' + pico.toFixed(0) +
+           ' ' + (xb - anchoMedio / 3).toFixed(0) + ',' + pico.toFixed(0) +
+           ' ' + xb.toFixed(0) + ',' + cy;
+    }
+    svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+    path.setAttribute('d', d);
+    return { w: w, h: h };
+  };
+
   const arranca = () => {
+    dibujaOnda();
+
     const periodo = (medir(4) - medir(2)) / 2;
     if (!isFinite(periodo) || periodo <= 0) return;
 
-    // Repeticiones suficientes para cubrir todo el trazo, con holgura.
-    let largoTrazo = 0;
-    try { largoTrazo = path.getTotalLength(); } catch (e) { largoTrazo = 2400; }
-    const repes = Math.min(200, Math.ceil(largoTrazo / periodo) + 3);
-    textPath.textContent = unidad.repeat(repes);
+    const rellena = () => {
+      let largoTrazo = 0;
+      try { largoTrazo = path.getTotalLength(); } catch (e) { largoTrazo = 2400; }
+      const repes = Math.min(200, Math.ceil(largoTrazo / periodo) + 3);
+      textPath.textContent = unidad.repeat(repes);
+    };
+    rellena();
+
+    // Redibuja al rotar o cambiar el tamaño de la ventana.
+    let temporizador;
+    window.addEventListener('resize', function () {
+      clearTimeout(temporizador);
+      temporizador = setTimeout(function () { dibujaOnda(); rellena(); }, 150);
+    });
 
     // Respeta a quien pidió menos animación en su sistema.
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;

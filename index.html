@@ -335,7 +335,9 @@
     </section>
     <!-- Corte: texto sobre onda infinita -->
     <div class="onda-container" aria-hidden="true">
-      <svg class="onda-svg" viewBox="0 0 1200 200" preserveAspectRatio="xMidYMid slice">
+      <!-- viewBox y trazo los recalcula initOndaTexto() según el ancho real:
+           con un viewBox fijo el SVG escalaba y en celular la letra quedaba diminuta. -->
+      <svg class="onda-svg" viewBox="0 0 390 115" preserveAspectRatio="xMidYMid slice">
         <defs>
           <!-- La onda se extiende más allá de ambos bordes para que el bucle
                nunca llegue a mostrar los extremos del trazo. -->
