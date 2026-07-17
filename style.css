@@ -111,24 +111,26 @@ h6 {
   letter-spacing: 1px;
 }
 
+/* Escala fluida: crece con el ancho de pantalla en vez de saltar de golpe.
+   clamp(mínimo en celular, valor que escala, máximo en escritorio). */
 h1,
 .h1 {
-  font-size: 9.5rem;
+  font-size: clamp(2.5rem, 10vw, 9.5rem);
 }
 
 h2,
 .h2 {
-  font-size: 3.6rem;
+  font-size: clamp(1.75rem, 5vw, 3.6rem);
 }
 
 h3,
 .h3 {
-  font-size: 2.8rem;
+  font-size: clamp(1.35rem, 3.5vw, 2.8rem);
 }
 
 h4,
 .h4 {
-  font-size: 1.8rem;
+  font-size: clamp(1.15rem, 2.5vw, 1.8rem);
 }
 
 h5,
@@ -157,16 +159,9 @@ strong {
   font-weight: bold;
 }
 
-.overflow-x-hidden {
-  overflow-x: hidden;
-}
-
 /* font weight */
 .fw-medium {
   font-weight: 600;
-}
-.fw-semibold {
-  font-weight: 700;
 }
 
 @media (min-width: 1600px) {
@@ -179,12 +174,6 @@ strong {
 .container {
     max-width: 1200px;
   }
-}
-
-/* list group */
-.list-group-item {
-  --bs-list-group-item-padding-x: 0;
-  --bs-list-group-border-width: 0;
 }
 
 /* btn */
@@ -218,27 +207,6 @@ strong {
   border: 1px solid var(--bs-dark);
 }
 
-.btn.btn-white {
-  background: var(--bs-white);
-  border: 1px solid var(--bs-gray);
-}
-
-.btn.btn-white:hover {
-  background: var(--bs-primary);
-  border: 1px solid var(--bs-primary);
-  color: var(--bs-white);
-}
-
-.btn-outline-gray {
-  color: #212529;
-  border-color: var(--bs-gray-300);
-}
-
-.btn.btn-outline-gray:hover {
-  border: 1px solid var(--bs-primary);
-  color: var(--bs-primary);
-}
-
 /* text white */
 .text-white {
   --heading-color: var(--bs-light);
@@ -261,39 +229,6 @@ strong {
   color: var(--bs-gray-200);
 }
 
-.text-dark-gray {
-  color: var(--bs-dark-gray);
-}
-
-/* dark theme */
-[data-bs-theme=dark] {
-  color-scheme: dark;
-
-  --swiper-pagination-bullet-inactive-color: #FFFFFF;
-  --swiper-pagination-bullet-inactive-opacity: 0.5;
-
-  --heading-color: #fff;
-  --bs-link-color: #CCCCCC;
-  --bs-link-hover-color: var(--bs-primary);
-  --bs-link-color-rgb: 204, 204, 204;
-  --bs-link-hover-color-rgb: var(--bs-primary-rgb);
-  --bs-body-color: #d1d1d1;
-  --bs-body-bg: #010B30;
-  --bs-body-bg-rgb: 2, 2, 2;
-}
-
-[data-bs-theme=dark] .dropdown-menu {
-  --bs-body-color: #616161;
-  --bs-body-color-rgb: 1.6, 1.6, 1.6;
-  --bs-body-bg-rgb: 255, 255, 255;
-  --bs-body-bg: #FFF;
-  --bs-dropdown-link-hover-bg: var(--bs-light);
-}
-
-[data-bs-theme=dark] .btn-close {
-  filter: none;
-}
-
 /* text-dark */
 .text-dark a.nav-link {
   color: rgba(var(--bs-dark-rgb),var(--bs-text-opacity))!important;
@@ -302,49 +237,32 @@ strong {
 a {
   transition: all 0.3s ease-out;
 }
-/* preloader */
-.preloader {
-  position: fixed;
-  z-index: 99;
-  background: var(--bs-dark);
-  width: 100vw;
-  height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: height 0.8s cubic-bezier(0.075, 0.82, 0.165, 1);
-}
-.preloader.loaded {
-  height: 0;
-}
 
-/* margin */
-.my-lg-6 {
-  margin-top: 4.5rem!important;
-  margin-bottom: 4.5rem!important;
-}
-.my-lg-7 {
-  margin-top: 6rem!important;
-  margin-bottom: 6rem!important;
-}
-.my-lg-8 {
-  margin-top: 8.5rem!important;
-  margin-bottom: 8rem!important;
-}
-.my-lg-9 {
-  margin-top: 10rem!important;
-  margin-bottom: 10rem!important;
-}
-.my-lg-10 {
-  margin-top: 12.5rem!important;
-  margin-bottom: 12.5rem!important;
-}
-
-.mt-lg-0 {
-  margin-top: 0rem !important;
-}
-.mb-lg-0 {
-  margin-bottom: 0rem !important;
+/* margin — igual que los paddings: solo de 992px en adelante.
+   .mt-lg-0/.mb-lg-0/.pt-lg-0/.pb-lg-0 se eliminaron: Bootstrap ya los define
+   correctamente dentro de su breakpoint, y esta copia sin @media los aplicaba
+   en móvil, anulando los márgenes de separación entre bloques. */
+@media (min-width: 992px) {
+  .my-lg-6 {
+    margin-top: 4.5rem!important;
+    margin-bottom: 4.5rem!important;
+  }
+  .my-lg-7 {
+    margin-top: 6rem!important;
+    margin-bottom: 6rem!important;
+  }
+  .my-lg-8 {
+    margin-top: 8.5rem!important;
+    margin-bottom: 8rem!important;
+  }
+  .my-lg-9 {
+    margin-top: 10rem!important;
+    margin-bottom: 10rem!important;
+  }
+  .my-lg-10 {
+    margin-top: 12.5rem!important;
+    margin-bottom: 12.5rem!important;
+  }
 }
 
 /* padding x */
@@ -371,7 +289,18 @@ a {
   }
 }
 
-/* padding y */
+/* padding y — en móvil el espaciado es compacto; a partir de 992px crece.
+   Sin el @media, estos paddings de escritorio (96-136px) se aplicaban también
+   en el celular y convertían cada sección en una caja alta y casi vacía. */
+.py-lg-6,
+.py-lg-7,
+.py-lg-8,
+.py-lg-10 {
+  padding-top: 2.5rem !important;
+  padding-bottom: 2.5rem !important;
+}
+
+@media (min-width: 992px) {
   .py-lg-6 {
     padding-top: 4.5rem!important;
     padding-bottom: 4.5rem!important;
@@ -384,45 +313,10 @@ a {
     padding-top: 8.5rem!important;
     padding-bottom: 8rem!important;
   }
-  .py-5 my-5 {
-    padding-top: 10rem!important;
-    padding-bottom: 10rem!important;
-  }
   .py-lg-10 {
     padding-top: 12.5rem!important;
     padding-bottom: 12.5rem!important;
   }
-
-/* padding none */
-.pt-lg-0 {
-  padding-top: 0rem !important;
-}
-.pb-lg-0 {
-  padding-bottom: 0rem !important;
-}
-
-/* - Border Color
-------------------------------------------------------------- */ 
-.border-gray {
-  border: 1px solid var(--bs-gray-300);
-}
-.border-white {
-  border: 1px solid var(--bs-white);
-}
-
-/* - Border width
-------------------------------------------------------------- */ 
-.border-2 {
-  border-width: 2px;
-}
-.border-3 {
-  border-width: 3px;
-}
-.border-4 {
-  border-width: 4px;
-}
-.border-10 {
-  border-width: 10px;
 }
 
 /* - Display Header
@@ -448,31 +342,6 @@ a {
   fill: var(--bs-primary);
   color: var(--bs-primary);
 }
-.svg-yellow {
-  fill: var(--bs-yellow);
-  color: var(--bs-yellow);
-}
-.svg-white {
-  fill: var(--bs-white);
-  color: var(--bs-white);
-}
-
-/* - Bg Overlay
-------------------------------------------------------------*/
-.bg-overlay .overlay-item {
-  top: 0;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  opacity: 0;
-  transition: 0.7s ease-in-out;
-  cursor: pointer;
-}
-.bg-overlay .image-holder:hover .overlay-item {
-  opacity: 1;
-  background-color: rgba(10, 116, 141, 0.4);
-  border-radius: 0.3rem;
-}
 
 /* - Header
 ------------------------------------------------------------- */ 
@@ -496,30 +365,6 @@ a {
   transition: background-color 0.6s ease-out, border 0.6s ease-out;
 }
 
-.site-header.text-white .logo-light {
-  display: block;
-}
-
-.site-header.text-white .logo-dark {
-  display: none;
-}
-
-.site-header.text-dark .logo-dark {
-  display: block;
-}
-
-.site-header.text-dark .logo-light {
-  display: none;
-}
-/* - Billboard ( Homepage2)
-------------------------------------------------------------- */ 
-#intro .content-box {
-  top: 0;
-  bottom: 0;
-  left: 70px;
-  right: 0;
-}
-
 @media (max-width: 1200px) {
   .navbar-nav .nav-link.active, .navbar-nav .nav-link.show,
   .offcanvas.offcanvas-end a {
@@ -535,12 +380,6 @@ a {
   }
 }
 
-@media (max-width: 1340px) {
-  #intro .content-box {
-    top: -114px;
-  }
-}
-
 /* - Billboard ( Homepage3)
 ------------------------------------------------------------- */ 
 /* .homepage-v3 .intro-content {
@@ -549,15 +388,6 @@ a {
   bottom: 0;
   left: 0;
   width: 80%;
-} */
-
-/* - Testimonials
-------------------------------------------------------------- */ 
-#testimonials .swiper.review-swiper {
-  overflow-y: inherit;
-}
-#testimonials .review-swiper .swiper-pagination {
-  bottom: -50px;
 }
 .swiper-pagination span.swiper-pagination-bullet {
   width: 15px;
@@ -568,44 +398,6 @@ a {
   outline: 2px solid var(--bs-primary);
   border: 3px solid var(--bs-white);
   background-color: var(--bs-primary);
-}
-
-/* - Video
-------------------------------------------------------------- */ 
-.video-content .player {
-  top: 0;  
-  right: 0;
-  bottom: 0;
-  left: 0;
-}
-.video-content .player .play-btn {
-  width: 70px;
-  height: 70px;
-}
-.video-content .play-btn:hover {
-  --bs-bg-opacity: 1;
-}
-
-/* - Products
-------------------------------------------------------------- */
-#our-products .swiper.product-swiper {
-  overflow-y: inherit;
-}
-.product-swiper .swiper-pagination {
-  bottom: -50px;
-}
-
-/* - Subscribe
-------------------------------------------------------------- */
-.subscribe-content button {
-  right: 0;
-}
-
-@media (max-width: 650px) {
-  .subscribe-content button {
-    bottom: -80px;
-    width: 100%;
- }
 }
 
 /* - FAQs
@@ -629,45 +421,15 @@ a {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' class='minus' viewBox='0 0 16 16'%3E%3Cpath d='M4 8a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7A.5.5 0 0 1 4 8z'/%3E%3C/svg%3E");  
 }
 
-/* - Mobile App
-------------------------------------------------------------- */
-#mobile-app .bg-pattern {
-  top: 60px;
-  right: 0;
-  left: 0;
-  z-index: -1;
-}
-
-.circle-bg {
-  position: relative;
-}
-
-.circle-bg::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 550px;
-  height: 550px;
-  background-color: #F9FAFC;
-  border-radius: 50%;
-  z-index: -1;
-}
-@media (max-width: 992px) {
-  .circle-bg::after {
-    width: 350px;
-    height: 350px;
-    left: 0;
-    right: 0;
-    margin: auto;
- }
-}
-
-/* scroll spy */
-.scrollspy-nav {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
+/* scroll spy — la alineación horizontal es solo para la barra de escritorio.
+   Dentro del menú móvil (offcanvas) el eje es vertical, así que flex-end
+   empujaba todos los enlaces al fondo del panel. */
+@media (min-width: 992px) {
+  .scrollspy-nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
 }
 
 .scrollspy-nav .scrollspy-link {
@@ -680,16 +442,24 @@ a {
   color: #fff;
 }
 
+/* La barrita indicadora solo tiene sentido bajo la barra horizontal;
+   en el menú móvil quedaba suelta al pie del panel. */
 .scrollspy-nav .scrollspy-indicator {
-  position: absolute;
-  height: 3px;
-  width: 0;
-  background: var(--bs-primary);
-  bottom: 0;
-  left: 0;
-  transition: width 0.3s, left 0.1s;
+  display: none;
 }
 
+@media (min-width: 992px) {
+  .scrollspy-nav .scrollspy-indicator {
+    display: block;
+    position: absolute;
+    height: 3px;
+    width: 0;
+    background: var(--bs-primary);
+    bottom: 0;
+    left: 0;
+    transition: width 0.3s, left 0.1s;
+  }
+}
 
  @font-face {
             font-family: 'Big Jelly';
@@ -697,10 +467,9 @@ a {
         }
 
 @font-face {
-            font-family: 'Adrianna';
-            src: url('fonts/Adrianna.ttf') format('truetype');
+            font-family: 'Adriana';
+            src: url('fonts/Adriana.ttf') format('truetype');
         }
-
 
   .logoNombre {
     font-family: 'Big Jelly', sans-serif;
@@ -723,10 +492,14 @@ a {
     font-size: 0.8rem;
   }
 
-  .icon-image {
-  width: 300px; /* Ancho de 50px */
-  height: 100px; /* Alto de 50px */
-  object-fit: cover; /* Ajusta la imagen sin distorsionarla */
+/* Los archivos son casi cuadrados (343x300). Forzarlos a 300x100 con "cover"
+   recortaba dos tercios del dibujo; "contain" muestra el icono completo. */
+.icon-image {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 140px;
+  object-fit: contain;
 }
 
 .calculator-container {
@@ -745,6 +518,8 @@ a {
         .form-group {
             display: flex;
             flex-direction: column;
+            flex: 1 1 0;
+            min-width: 0;
         }
 
         label {
@@ -753,12 +528,14 @@ a {
         }
 
         input[type="number"],
+        input[type="text"],
         select {
+            width: 100%;
+            height: 48px;
             padding: 8px 12px;
             border: 1px solid #ccc;
             border-radius: 4px;
             font-size: 16px;
-            min-width: 200px;
         }
 
         .button-container {
@@ -796,6 +573,7 @@ a {
             .form-group {
                 width: 100%;
                 max-width: 300px;
+                flex: 1 1 auto;
             }
         }
 
@@ -810,7 +588,9 @@ a {
 }
 
 .barra-deslizante-container {
-  width: 100vw;
+  /* 100vw incluye el ancho de la barra de scroll y provocaba desplazamiento
+     horizontal; 100% se ajusta al ancho real disponible. */
+  width: 100%;
   overflow: hidden;
   background: #b96a6a;
   padding: 0.5rem 0;
@@ -820,20 +600,34 @@ a {
 .barra-deslizante {
   display: flex;
   align-items: center;
+  width: max-content;
   white-space: nowrap;
   font-family: 'Poppins', 'Big Jelly', Arial, sans-serif;
-  font-size: 2.2rem;
+  font-size: clamp(1.1rem, 3.5vw, 2.2rem);
   font-weight: 700;
   color: #fff;
   letter-spacing: 0.05em;
-  animation: deslizar-cinta 12s linear infinite;
+  will-change: transform;
+  animation: deslizar-cinta 40s linear infinite;
+}
+/* Cada grupo es una copia idéntica; no deben encogerse ni el bucle se descuadra. */
+.barra-grupo {
+  flex: 0 0 auto;
+}
+.barra-deslizante-container:hover .barra-deslizante {
+  animation-play-state: paused;
 }
 @keyframes deslizar-cinta {
   0% {
-    transform: translateX(0%);
+    transform: translateX(0);
   }
   100% {
     transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .barra-deslizante {
+    animation: none;
   }
 }
 
@@ -874,3 +668,156 @@ a {
   }
 }
 
+/* ===== Carrusel de testimonios (efecto coverflow 3D) ===== */
+.carrusel-testimonios {
+  padding: 40px 0 60px;
+  overflow: hidden;
+}
+
+/* Las capturas tienen proporciones muy dispares (desde 5:1 hasta casi 1:1).
+   Por eso la tarjeta manda: mismo tamaño para todas, y cada captura se
+   contiene dentro, completa y centrada. Antes el alto fijo hacía que una
+   captura ancha se encogiera hasta quedar como una franja diminuta. */
+.carrusel-testimonios .swiper-slide {
+  width: min(88vw, 480px);
+  height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  background: #fff;
+  border-radius: 1rem;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+  opacity: 0.6;
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.carrusel-testimonios .swiper-slide-active {
+  opacity: 1;
+}
+
+.carrusel-testimonios .swiper-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 0.5rem;
+  display: block;
+  user-select: none;
+}
+
+/* Botones circulares: las flechas sueltas se perdían sobre las capturas claras. */
+.carrusel-testimonios .swiper-button-next,
+.carrusel-testimonios .swiper-button-prev {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #b96a6a;
+  color: #fff;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.carrusel-testimonios .swiper-button-next:hover,
+.carrusel-testimonios .swiper-button-prev:hover {
+  background: #a05555;
+  transform: scale(1.08);
+}
+
+.carrusel-testimonios .swiper-button-next::after,
+.carrusel-testimonios .swiper-button-prev::after {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.carrusel-testimonios .swiper-pagination-bullet-active {
+  background: #b96a6a;
+}
+
+@media (max-width: 575px) {
+  .carrusel-testimonios .swiper-slide {
+    height: 320px;
+    padding: 8px;
+  }
+
+  /* A 56px las flechas tapaban la tarjeta en pantallas chicas. */
+  .carrusel-testimonios .swiper-button-next,
+  .carrusel-testimonios .swiper-button-prev {
+    width: 40px;
+    height: 40px;
+  }
+
+  .carrusel-testimonios .swiper-button-next::after,
+  .carrusel-testimonios .swiper-button-prev::after {
+    font-size: 15px;
+  }
+}
+
+/* ===== Tarjetas de contacto ===== */
+/* Sin height:100% cada tarjeta tomaba la altura de su texto: la del correo
+   (más largo) quedaba más alta que las otras dos y la fila se veía despareja. */
+.icon-box {
+  height: 100%;
+}
+
+/* El correo es una palabra larga sin espacios; sin esto ensancha la tarjeta. */
+.icon-box-content {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 991.98px) {
+  /* p-5 (48px) más el icono de 80px dejaban muy poco espacio al texto. */
+  .icon-box.p-5 {
+    padding: 1.5rem !important;
+  }
+}
+
+/* ===== Aval "pet society" ===== */
+/* El logo trae fondo blanco propio y el bloque tiene fondo crema, así que se
+   recortaba un rectángulo blanco a su alrededor. multiply funde el blanco con
+   el fondo sin tocar el archivo. */
+.endorsement-section img {
+  mix-blend-mode: multiply;
+  max-width: 100%;
+  height: auto;
+}
+
+/* ===== Corte: texto sobre onda infinita ===== */
+.onda-container {
+  width: 100%;
+  overflow: hidden;
+  line-height: 0; /* evita el hueco que el inline-block del svg deja abajo */
+  margin-bottom: 2cm; /* separación del bloque de Testimonios */
+}
+
+.onda-svg {
+  display: block;
+  width: 100%;
+  height: 150px;
+}
+
+.onda-texto {
+  font-family: 'Poppins', Arial, sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  fill: #b96a6a;
+}
+
+@media (max-width: 991.98px) {
+  .onda-svg {
+    height: 120px;
+  }
+  .onda-texto {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 575px) {
+  .onda-svg {
+    height: 95px;
+  }
+  .onda-texto {
+    font-size: 15px;
+  }
+}

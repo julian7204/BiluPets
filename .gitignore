@@ -1,0 +1,10 @@
+# Basura de macOS (se genera al trabajar desde discos externos / USB)
+._*
+.DS_Store
+.Spotlight-V100
+.Trashes
+
+# Editores
+.vscode/
+.idea/
+*.swp

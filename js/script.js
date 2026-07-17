@@ -2,48 +2,6 @@
 
   "use strict";
 
-  var countdownTimer = function() {
-    function getTimeRemaining(endtime) {
-      const total = Date.parse(endtime) - Date.parse(new Date());
-      const seconds = Math.floor((total / 1000) % 60);
-      const minutes = Math.floor((total / 1000 / 60) % 60);
-      const hours = Math.floor((total / (1000 * 60 * 60)) % 24);
-      const days = Math.floor(total / (1000 * 60 * 60 * 24));
-      return {
-        total,
-        days,
-        hours,
-        minutes,
-        seconds
-      };
-    }
-
-    function initializeClock(id, endtime) {
-      const clock = document.getElementById(id);
-      const daysSpan = clock.querySelector('.days');
-      const hoursSpan = clock.querySelector('.hours');
-      const minutesSpan = clock.querySelector('.minutes');
-      const secondsSpan = clock.querySelector('.seconds');
-
-      function updateClock() {
-        const t = getTimeRemaining(endtime);
-        daysSpan.innerHTML = t.days;
-        hoursSpan.innerHTML = ('0' + t.hours).slice(-2);
-        minutesSpan.innerHTML = ('0' + t.minutes).slice(-2);
-        secondsSpan.innerHTML = ('0' + t.seconds).slice(-2);
-        if (t.total <= 0) {
-          clearInterval(timeinterval);
-        }
-      }
-      updateClock();
-      const timeinterval = setInterval(updateClock, 1000);
-    }
-
-    $('#countdown-clock').each(function(){
-      const deadline = new Date(Date.parse(new Date()) + 28 * 24 * 60 * 60 * 1000);
-      initializeClock('countdown-clock', deadline);
-    });
-  }
 
   var initScrollSpy = function() {
     /** Scroll Spy Mejorado y Preciso */
@@ -91,103 +49,20 @@
     scrollspy();
   }
 
-  var initSlider = function () {
-
-    $('.swiper').each(function(){
-
-      var swiper = new Swiper(".review-swiper", {
-        slidesPerView: 3,
-        spaceBetween: 30,
-        freemode: true,
-        pagination: {
-          el: "#testimonials .swiper-pagination",
-          clickable: true,
-        },
-        breakpoints: {
-          0: {
-            slidesPerView: 1,
-            spaceBetween: 20,
-          },
-          767: {
-            slidesPerView: 2,
-            spaceBetween: 20,
-          },
-          1299: {
-            slidesPerView: 3,
-            spaceBetween: 20,
-          },
-        },
-      });
-  
-      var swiper = new Swiper(".product-swiper", {
-        slidesPerView: 3,
-        spaceBetween: 30,
-        pagination: {
-          el: "#our-products .swiper-pagination",
-          clickable: true,
-        },
-        breakpoints: {
-          0: {
-            slidesPerView: 1,
-            spaceBetween: 20,
-          },
-          575: {
-            slidesPerView: 2,
-            spaceBetween: 20,
-          },
-          1299: {
-            slidesPerView: 3,
-            spaceBetween: 20,
-          },
-        },
-      });
-  
-      var swiper = new Swiper(".product-slideshow", {
-        slidesPerView: 1,
-        spaceBetween: 20,
-        pagination: {
-          el: ".product-slideshow .swiper-pagination",
-          clickable: true,
-        },
-        breakpoints: {
-          0: {
-            slidesPerView: 1,
-            spaceBetween: 20,
-          },
-          575: {
-            slidesPerView: 1,
-            spaceBetween: 20,
-          },
-          1299: {
-            slidesPerView: 1,
-            spaceBetween: 20,
-          },
-        },
-      });
-
-    });
-
-  };
 
   var initScrollNav = function () {
     var scroll = $(window).scrollTop();
-    var textColor = $('.site-header').data("text-color");
-    
+
+    // Antes leía data-text-color del header, atributo que no existe: el valor
+    // era undefined y terminaba añadiendo la clase inexistente "text-undefined".
     if (scroll >= 200) {
-      $('.site-header.position-fixed').addClass("bg-white").removeClass("text-white").addClass("text-dark");
+      $('.site-header.position-fixed').addClass("bg-white").addClass("text-dark");
     } else {
-      $('.site-header.position-fixed').removeClass("bg-white").removeClass("text-dark").addClass("text-"+textColor);
+      $('.site-header.position-fixed').removeClass("bg-white").removeClass("text-dark");
     }
   }
 
 
-  var initJarallax = function() {
-    jarallax(document.querySelectorAll(".jarallax"));
-
-    jarallax(document.querySelectorAll(".jarallax-keep-img"), {
-      keepImg: true,
-    });
-  }
 
   $(window).scroll(function () {
     initScrollNav();
@@ -195,19 +70,11 @@
 
   $(document).ready(function () {
 
-    $(".youtube").colorbox({
-      iframe: true,
-      innerWidth: 960,
-      innerHeight: 585
-    });
 
     // document ready
     $(document).ready(function () {
       initScrollNav();
       initScrollSpy();
-      initSlider();
-      countdownTimer();
-      initJarallax();
 
       AOS.init({
         duration: 1200,
@@ -247,21 +114,117 @@ function enviarWhatsApp() {
       return;
   }
 
+  const nombre = document.getElementById("nombre").value.trim();
+  const saludo = nombre ? `¡Hola! Mi nombre es ${nombre}` : "¡Hola!";
+
   const numero = "593989999282"; // ← Cambia este número por el tuyo en formato internacional sin +
-  const mensaje = `Hola, quiero hacer un pedido basado en los siguientes resultados:\n\n` +
-      `Kcal/Día: ${kcalDia} kcal\n` +
-      `Gramos/Día: ${grDia} g\n` +
-      `Libras Semanales: ${lbSemanal} lb\n` +
-      `Inversión Semanal Estimada: $${inversionSemanal}`;
+  const mensaje = `${saludo}, vengo desde la página web y me gustaría hacer un pedido 🐶\n\n` +
+      `Estos son los resultados que me dio la calculadora para mi perrito:\n` +
+      `• Kcal/Día: ${kcalDia} kcal\n` +
+      `• Gramos/Día: ${grDia} g\n` +
+      `• Libras Semanales: ${lbSemanal} lb\n` +
+      `• Inversión Semanal Estimada: $${inversionSemanal}\n\n` +
+      `¿Me ayudan con la orden?`;
 
   const url = `https://wa.me/${numero}?text=${encodeURIComponent(mensaje)}`;
   window.open(url, '_blank');
 }
 
+/**
+ * Corte con texto sobre onda infinita.
+ *
+ * El texto avanza a lo largo de una onda fija animando el startOffset del
+ * textPath. Como lo que se dibuja es una unidad ("frase + separador")
+ * repetida, desplazarse exactamente una unidad es idéntico a no haberse
+ * movido: por eso el salto de vuelta al inicio es invisible.
+ *
+ * El ancho real de esa unidad se mide con getComputedTextLength() sobre 2 y 4
+ * repeticiones y se toma (len4 - len2) / 2. La resta cancela el recorte de
+ * espacios en los bordes que aplica SVG, y deja exactamente dos periodos
+ * completos, con su interletraje incluido. Medir una sola unidad da un valor
+ * ligeramente distinto al avance real y el bucle daría un salto perceptible.
+ */
+function initOndaTexto() {
+  const svg = document.querySelector('.onda-svg');
+  const textPath = svg && svg.querySelector('textPath');
+  const path = document.getElementById('ondaPath');
+  if (!svg || !textPath || !path) return;
+
+  const FRASE = 'alimento natural, amor total';
+  const SEPARADOR = '  🐾  ';
+  const unidad = FRASE + SEPARADOR;
+  const VELOCIDAD = 45; // píxeles por segundo
+
+  // Medición oculta: mismo tamaño y familia que el texto visible.
+  const medir = (repeticiones) => {
+    const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    t.setAttribute('x', '0');
+    t.setAttribute('y', '-9999');
+    t.setAttribute('class', 'onda-texto');
+    t.style.visibility = 'hidden';
+    t.textContent = unidad.repeat(repeticiones);
+    svg.appendChild(t);
+    let len = 0;
+    try { len = t.getComputedTextLength(); } catch (e) { len = 0; }
+    svg.removeChild(t);
+    return len;
+  };
+
+  const arranca = () => {
+    const periodo = (medir(4) - medir(2)) / 2;
+    if (!isFinite(periodo) || periodo <= 0) return;
+
+    // Repeticiones suficientes para cubrir todo el trazo, con holgura.
+    let largoTrazo = 0;
+    try { largoTrazo = path.getTotalLength(); } catch (e) { largoTrazo = 2400; }
+    const repes = Math.min(200, Math.ceil(largoTrazo / periodo) + 3);
+    textPath.textContent = unidad.repeat(repes);
+
+    // Respeta a quien pidió menos animación en su sistema.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    let offset = 0;
+    let anterior = null;
+    const paso = (t) => {
+      if (anterior === null) anterior = t;
+      const dt = Math.min((t - anterior) / 1000, 1 / 30); // un tirón no debe saltar
+      anterior = t;
+      offset -= VELOCIDAD * dt;
+      offset -= Math.floor(offset / periodo) * periodo; // envuelve en [0, periodo)
+      textPath.setAttribute('startOffset', offset + 'px');
+      requestAnimationFrame(paso);
+    };
+    requestAnimationFrame(paso);
+  };
+
+  // Las fuentes cambian el ancho medido: esperar a que carguen evita medir
+  // con la tipografía de reemplazo y que el bucle quede descuadrado.
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(arranca);
+  } else {
+    arranca();
+  }
+}
+
+initOndaTexto();
+
 var swiper = new Swiper(".carrusel-testimonios", {
-  slidesPerView: 1,
-  spaceBetween: 30,
+  effect: "coverflow",
+  grabCursor: true,
+  centeredSlides: true,
+  slidesPerView: "auto",
   loop: true,
+  speed: 600,
+  coverflowEffect: {
+    rotate: 12,
+    stretch: 0,
+    depth: 240,
+    modifier: 1,
+    slideShadows: false,
+  },
+  keyboard: {
+    enabled: true,
+  },
   pagination: {
     el: ".carrusel-testimonios .swiper-pagination",
     clickable: true,
@@ -270,13 +233,5 @@ var swiper = new Swiper(".carrusel-testimonios", {
     nextEl: ".carrusel-testimonios .swiper-button-next",
     prevEl: ".carrusel-testimonios .swiper-button-prev",
   },
-  breakpoints: {
-    768: {
-      slidesPerView: 2,
-    },
-    1200: {
-      slidesPerView: 3,
-    }
-  }
 });
 // ... existing code ...
